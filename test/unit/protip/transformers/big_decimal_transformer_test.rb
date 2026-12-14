@@ -36,12 +36,13 @@ describe Protip::Transformers::BigDecimalTransformer do
       it_transforms 'integer', 3, BigDecimal(3, 1)
       it_transforms 'string', '3.3', BigDecimal(3.3, 2)
 
-      # Match standard BigDecimal behavior for floats
-      it 'raises an argument error for floats' do
-        exception = assert_raises ArgumentError do
-          transformer.to_message(5.5, field)
+      # BigDecimal 4 accepts floats without an explicit precision.
+      if Gem::Version.new(BigDecimal::VERSION) >= Gem::Version.new('4.0')
+        it_transforms 'float', 5.5, BigDecimal('5.5')
+      else
+        it 'requires explicit precision for floats' do
+          assert_raises(ArgumentError) { transformer.to_message(5.5, field) }
         end
-        assert_equal "can't omit precision for a Float.", exception.message
       end
     end
   end

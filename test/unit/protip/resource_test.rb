@@ -6,62 +6,7 @@ require 'protip/resource'
 module Protip::ResourceTest # Namespace for internal constants
   describe Protip::Resource do
     let :pool do
-      # See https://github.com/google/protobuf/blob/master/ruby/tests/generated_code.rb for
-      # examples of field types you can add here
-      pool = Google::Protobuf::DescriptorPool.new
-      pool.build do
-        add_enum 'number' do
-          value :ZERO, 0
-          value :ONE, 1
-        end
-        add_message 'nested_message' do
-          optional :number, :int64, 1
-        end
-        add_message 'google.protobuf.BoolValue' do
-          optional :value, :bool, 1
-        end
-        add_message 'resource_message' do
-          optional :id, :int64, 1
-          optional :string, :string, 2
-          optional :string2, :string, 3
-          optional :nested_message, :message, 4, 'nested_message'
-          optional :number, :enum, 5, 'number'
-          repeated :numbers, :enum, 6, 'number'
-          optional :boolean, :bool, 8
-          repeated :booleans, :bool, 9
-          optional :google_bool_value, :message, 10, 'google.protobuf.BoolValue'
-          repeated :google_bool_values, :message, 11, 'google.protobuf.BoolValue'
-
-          oneof :oneof_group do
-            optional :oneof_string1, :string, 12
-            optional :oneof_string2, :string, 13
-          end
-
-          optional :double_nested_message, :message, 14, 'double_nested_message'
-        end
-
-        add_message 'double_nested_message' do
-          optional :nested_message, :message, 1, 'nested_message'
-        end
-
-        add_message 'resource_query' do
-          optional :param, :string, 1
-          optional :nested_message, :message, 2, 'nested_message'
-        end
-
-        # Give these things a different structure than resource_query_class,
-        # just to avoid any possibility of decoding as the incorrect
-        # type but still yielding correct results.
-        add_message 'action_query' do
-          optional :param, :string, 4
-          optional :nested_message, :message, 5, 'nested_message'
-        end
-        add_message 'action_response' do
-          optional :response, :string, 3
-        end
-
-      end
-      pool
+      TestProtos.pool('resource')
     end
     %w(nested_message resource_message resource_query action_query action_response double_nested_message).each do |name|
       let(:"#{name}_class") do
@@ -326,7 +271,7 @@ module Protip::ResourceTest # Namespace for internal constants
         it 'requests an array from the index URL' do
           client.expects(:request)
             .once
-            .with(method: Net::HTTP::Get, path: 'base_path', message: nil, response_type: Protip::Messages::Array)
+            .with(method: :get, path: 'base_path', message: nil, response_type: Protip::Messages::Array)
             .returns(response)
           resource_class.all
         end
@@ -371,7 +316,7 @@ module Protip::ResourceTest # Namespace for internal constants
         it 'requests an array from the index URL with the query' do
           client.expects(:request)
             .once
-            .with(method: Net::HTTP::Get, path: 'base_path',
+            .with(method: :get, path: 'base_path',
               message: resource_query_class.new(param: 'val'), response_type: Protip::Messages::Array
             ).returns(response)
           resource_class.all(param: 'val')
@@ -379,14 +324,14 @@ module Protip::ResourceTest # Namespace for internal constants
 
         it 'allows a request with an empty query' do
           client.expects(:request)
-            .with(method: Net::HTTP::Get, path: 'base_path',
+            .with(method: :get, path: 'base_path',
               message: resource_query_class.new, response_type: Protip::Messages::Array)
           .returns(response)
           resource_class.all
         end
 
         describe '(convertibility)' do
-          let(:http_method) { Net::HTTP::Get }
+          let(:http_method) { :get }
           let(:path) { 'base_path' }
           let(:query_class) { resource_query_class }
           let(:nested_message_field_name) { :nested_message }
@@ -422,7 +367,7 @@ module Protip::ResourceTest # Namespace for internal constants
         it 'requests its message type from the show URL' do
           client.expects(:request)
             .once
-            .with(method: Net::HTTP::Get, path: 'base_path/3', message: nil, response_type: resource_message_class)
+            .with(method: :get, path: 'base_path/3', message: nil, response_type: resource_message_class)
             .returns(response)
           resource_class.find 3
         end
@@ -454,7 +399,7 @@ module Protip::ResourceTest # Namespace for internal constants
         it 'requests its message type from the show URL with the query' do
           client.expects(:request)
             .once
-            .with(method: Net::HTTP::Get, path: 'base_path/5',
+            .with(method: :get, path: 'base_path/5',
               message: resource_query_class.new(param: 'val'), response_type: resource_message_class)
             .returns(response)
           resource_class.find 5, param: 'val'
@@ -463,14 +408,14 @@ module Protip::ResourceTest # Namespace for internal constants
         it 'allows a request with an empty query' do
           client.expects(:request)
             .once
-            .with(method: Net::HTTP::Get, path: 'base_path/6',
+            .with(method: :get, path: 'base_path/6',
               message: resource_query_class.new, response_type: resource_message_class)
             .returns(response)
           resource_class.find 6
         end
 
         describe '(convertibility)' do
-          let(:http_method) { Net::HTTP::Get }
+          let(:http_method) { :get }
           let(:path) { 'base_path/5' }
           let(:query_class) { resource_query_class }
           let(:nested_message_field_name) { :nested_message }
@@ -732,7 +677,7 @@ module Protip::ResourceTest # Namespace for internal constants
         it 'sends the resource to the server' do
           client.expects(:request)
             .once
-            .with(method: Net::HTTP::Post, path: 'base_path',
+            .with(method: :post, path: 'base_path',
               message: resource_message_class.new(string: 'time', string2: 'flees'), response_type: resource_message_class)
             .returns(response)
 
@@ -775,7 +720,7 @@ module Protip::ResourceTest # Namespace for internal constants
         it 'sends the resource to the server' do
           client.expects(:request)
             .once
-            .with(method: Net::HTTP::Put, path: 'base_path/4',
+            .with(method: :put, path: 'base_path/4',
               message: resource_message_class.new(id: 4, string: 'pitbull'), response_type: resource_message_class)
             .returns(response)
 
@@ -814,7 +759,7 @@ module Protip::ResourceTest # Namespace for internal constants
           request.stubs(:uri).returns('http://some.uri')
 
           response = mock
-          response.stubs(status: 500, body: @errors.to_proto)
+          response.stubs(env: nil, status: 500, body: @errors.to_proto)
 
           exception = Protip::UnprocessableEntityError.new request, response
           exception.stubs(:errors).returns @errors
@@ -873,7 +818,7 @@ module Protip::ResourceTest # Namespace for internal constants
         it 'sends a delete request to the server' do
           client.expects(:request)
             .once
-            .with(method: Net::HTTP::Delete, path: 'base_path/79', message: nil, response_type: resource_message_class)
+            .with(method: :delete, path: 'base_path/79', message: nil, response_type: resource_message_class)
             .returns(response)
           resource_class.new(id: 79).destroy
         end

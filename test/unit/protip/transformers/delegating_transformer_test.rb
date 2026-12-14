@@ -5,13 +5,7 @@ require 'google/protobuf'
 
 describe Protip::Transformers::DelegatingTransformer do
   let(:pool) do
-    pool = ::Google::Protobuf::DescriptorPool.new
-    pool.build do
-      # We just need a couple empty message types
-      add_message('message_one') { }
-      add_message('message_two') { }
-    end
-    pool
+    TestProtos.pool('delegating_transformer')
   end
   %w(one two).each do |name|
     let(:"message_#{name}_class") do

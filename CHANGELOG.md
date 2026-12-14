@@ -1,5 +1,10 @@
 ## Changelog
 
+### 0.39.4
+
+  * Regenerate Ruby messages with grpc-tools 1.65.0 for google-protobuf 3.25 and 4.x.
+  * Clear optional fields assigned nil, including wrappers and oneof members.
+
 ### 0.39.3
 
   * Percent-encode member IDs as a single path segment for find, update, destroy, and custom member actions. Reject empty IDs and dot segments.

@@ -273,7 +273,10 @@ module Protip
     end
 
     def set(field, value)
-      return if field.label == :optional && value.nil? && get(field).nil?
+      # Only clear fields with presence. A plain proto3 scalar still rejects nil.
+      if value.nil? && field.label == :optional && message.respond_to?("has_#{field.name}?")
+        return field.clear(message)
+      end
 
       if field.label == :repeated
         if Protip::Decorator.map_field?(field)

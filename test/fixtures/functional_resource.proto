@@ -1,0 +1,34 @@
+syntax = "proto3";
+import "google/protobuf/wrappers.proto";
+
+message nested_message {
+  string inconvertible_value = 1;
+}
+
+message resource_message {
+  google.protobuf.Int64Value id = 2;
+  string ordered_tests = 3;
+  nested_message nested_message = 4;
+  google.protobuf.Int64Value nested_int = 5;
+  google.protobuf.Int64Value association_id = 6;
+}
+
+message resource_query {
+  string param = 7;
+}
+
+message name_response {
+  string name = 8;
+}
+
+message search_request {
+  string term = 9;
+}
+
+message search_response {
+  repeated string results = 10;
+}
+
+message fetch_request {
+  repeated string names = 11;
+}

@@ -10,48 +10,7 @@ describe 'Protip::Resource (functional)' do
   end
 
   let :pool do
-    pool = Google::Protobuf::DescriptorPool.new
-    pool.build do
-      add_message 'google.protobuf.Int64Value' do # TODO: can we get this directly into the pool from the global pool?
-        optional :value, :int64, 1
-      end
-
-      # Make sure none of these are structurally identical (e.g. give fields
-      # different positions), to avoid potential errors where a message is
-      # incorrectly encoded but still accidentally correctly decoded.
-
-      add_message 'nested_message' do
-        optional :inconvertible_value, :string, 1
-      end
-      add_message 'resource_message' do
-        optional :id, :message, 2, 'google.protobuf.Int64Value'
-        optional :ordered_tests, :string, 3
-        optional :nested_message, :message, 4, 'nested_message'
-        optional :nested_int, :message, 5, 'google.protobuf.Int64Value'
-        optional :association_id, :message, 6, 'google.protobuf.Int64Value'
-      end
-
-      add_message 'resource_query' do
-        optional :param, :string, 7
-      end
-
-      add_message 'name_response' do
-        optional :name, :string, 8
-      end
-
-      add_message 'search_request' do
-        optional :term, :string, 9
-      end
-
-      add_message 'search_response' do
-        repeated :results, :string, 10
-      end
-
-      add_message 'fetch_request' do
-        repeated :names, :string, 11
-      end
-    end
-    pool
+    TestProtos.pool('functional_resource')
   end
   %w(nested_message resource_message resource_query name_response search_request search_response fetch_request).each do |name|
     let(:"#{name}_class") do

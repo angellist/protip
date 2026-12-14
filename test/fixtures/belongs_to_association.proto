@@ -1,0 +1,11 @@
+syntax = "proto3";
+import "google/protobuf/wrappers.proto";
+
+message ResourceMessage {
+  google.protobuf.StringValue id = 1;
+  google.protobuf.StringValue referenced_resource_id = 2;
+}
+
+message ReferencedResourceMessage {
+  google.protobuf.StringValue id = 1;
+}

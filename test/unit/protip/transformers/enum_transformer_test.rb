@@ -7,16 +7,7 @@ require 'protip/messages_pb'
 describe Protip::Transformers::EnumTransformer do
   let(:transformer) { Protip::Transformers::EnumTransformer.new }
   let(:pool) do
-    # See https://github.com/google/protobuf/blob/master/ruby/tests/generated_code.rb for
-    # examples of field types you can add here
-    pool = Google::Protobuf::DescriptorPool.new
-    pool.build do
-      add_enum 'number' do
-        value :ZERO, 0
-        value :ONE, 1
-      end
-    end
-    pool
+    TestProtos.pool('enum_transformer')
   end
   let(:enum) { pool.lookup 'number' }
   let(:message_class) { raise NotImplementedError } # sub-sections must define

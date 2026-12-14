@@ -17,33 +17,7 @@ describe Protip::Decorator do
   let(:decorator) { Protip::Decorator.new decorated_message, transformer }
 
   let(:pool) do
-    pool = ::Google::Protobuf::DescriptorPool.new
-    pool.build do
-      add_enum 'number' do
-        value :ZERO, 0
-        value :ONE, 1
-        value :TWO, 2
-      end
-      add_message 'inner_message' do
-        optional :value, :int64, 1
-        optional :note, :string, 2
-      end
-      add_message 'google.protobuf.StringValue' do
-        optional :value, :string, 1
-      end
-      add_message 'protip.messages.EnumValue' do
-        optional :value, :int32, 1
-      end
-      add_message 'message' do
-        optional :inner, :message, 1, 'inner_message'
-        optional :string_value, :message, 2, 'google.protobuf.StringValue'
-        optional :enum_value, :message, 3, 'protip.messages.EnumValue'
-        optional :string, :string, 4
-
-        optional :inner_alternate, :message, 5, 'inner_message'
-      end
-    end
-    pool
+    TestProtos.pool('functional_decorator')
   end
   let(:message_class) { pool.lookup('message').msgclass }
   let(:inner_message_class) { pool.lookup('inner_message').msgclass }

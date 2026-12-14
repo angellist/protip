@@ -5,3 +5,6 @@ require 'minitest/stub/const'
 require 'minitest/pride'
 require 'pry-byebug'
 require 'protip'
+
+require 'active_support'
+require 'test_protos'

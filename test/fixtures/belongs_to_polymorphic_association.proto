@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+message ResourceMessage {
+  string id = 1;
+  oneof reference_id {
+    string rick_ross_id = 2;
+    string fetty_wap_id = 3;
+  }
+  string other_id = 4;
+}

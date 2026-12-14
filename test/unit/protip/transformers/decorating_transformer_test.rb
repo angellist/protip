@@ -27,13 +27,7 @@ describe Protip::Transformers::DecoratingTransformer do
 
   describe '#to_message' do
     let(:pool) do
-      pool = Google::Protobuf::DescriptorPool.new
-      pool.build do
-        add_message 'message' do
-          optional :value, :int64, 1
-        end
-      end
-      pool
+      TestProtos.pool('decorating_transformer')
     end
     let(:message_class) { pool.lookup('message').msgclass }
     let(:field) do

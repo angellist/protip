@@ -1,0 +1,47 @@
+syntax = "proto3";
+import "google/protobuf/wrappers.proto";
+
+enum number {
+  ZERO = 0;
+  ONE = 1;
+}
+
+message nested_message {
+  int64 number = 1;
+}
+
+message resource_message {
+  int64 id = 1;
+  string string = 2;
+  string string2 = 3;
+  nested_message nested_message = 4;
+  number number = 5;
+  repeated number numbers = 6;
+  bool boolean = 8;
+  repeated bool booleans = 9;
+  google.protobuf.BoolValue google_bool_value = 10;
+  repeated google.protobuf.BoolValue google_bool_values = 11;
+  oneof oneof_group {
+    string oneof_string1 = 12;
+    string oneof_string2 = 13;
+  }
+  double_nested_message double_nested_message = 14;
+}
+
+message double_nested_message {
+  nested_message nested_message = 1;
+}
+
+message resource_query {
+  string param = 1;
+  nested_message nested_message = 2;
+}
+
+message action_query {
+  string param = 4;
+  nested_message nested_message = 5;
+}
+
+message action_response {
+  string response = 3;
+}

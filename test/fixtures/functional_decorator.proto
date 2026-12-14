@@ -1,0 +1,22 @@
+syntax = "proto3";
+import "google/protobuf/wrappers.proto";
+import "protip/messages/wrappers.proto";
+
+enum number {
+  ZERO = 0;
+  ONE = 1;
+  TWO = 2;
+}
+
+message inner_message {
+  int64 value = 1;
+  string note = 2;
+}
+
+message message {
+  inner_message inner = 1;
+  google.protobuf.StringValue string_value = 2;
+  protip.messages.EnumValue enum_value = 3;
+  string string = 4;
+  inner_message inner_alternate = 5;
+}

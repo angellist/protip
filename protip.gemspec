@@ -16,7 +16,7 @@ Gem::Specification.new do |spec|
   spec.email         = ['team@angel.co']
   spec.files         = Dir['lib/**/*.rb'] +
                        Dir['lib/**/*.rake'] +
-                       Dir['test/**/*.rb'] +
+                       Dir['test/**/*.{rb,proto}'] +
                        Dir['definitions/**/*.proto'] +
                        Dir['build/**/*.rb']
 
@@ -25,14 +25,14 @@ Gem::Specification.new do |spec|
   spec.add_runtime_dependency 'activemodel', '>= 4.2.10'
   spec.add_runtime_dependency 'activesupport', '>= 4.2.10'
   spec.add_runtime_dependency 'money', '>= 6.5.1', '< 7.0'
-  spec.add_runtime_dependency 'google-protobuf', '>= 3.7.1'
+  spec.add_runtime_dependency 'google-protobuf', '>= 3.25'
   spec.add_runtime_dependency 'faraday', '< 3'
   spec.add_runtime_dependency 'faraday-retry'
 
-  spec.add_development_dependency 'grpc-tools', '1.48.0'
+  spec.add_development_dependency 'grpc-tools', '1.65.0'
   spec.add_development_dependency 'minitest', '~> 5.0'
   spec.add_development_dependency 'minitest-stub-const', '~> 0.6'
-  spec.add_development_dependency 'mocha', '~> 1.11'
+  spec.add_development_dependency 'mocha', '~> 2.7'
   spec.add_development_dependency 'rake', '>= 12.3.3'
   spec.add_development_dependency 'simplecov', '~> 0.18'
   spec.add_development_dependency 'pry-byebug'

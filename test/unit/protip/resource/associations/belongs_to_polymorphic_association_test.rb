@@ -5,17 +5,7 @@ require 'protip/resource/associations/belongs_to_polymorphic_association'
 describe Protip::Resource::Associations::BelongsToPolymorphicAssociation do
 
   let :resource_class do
-    pool = Google::Protobuf::DescriptorPool.new
-    pool.build do
-      add_message 'ResourceMessage' do
-        optional :id, :string, 1
-        oneof :reference_id do
-          optional :rick_ross_id, :string, 2
-          optional :fetty_wap_id, :string, 3
-        end
-        optional :other_id, :string, 4
-      end
-    end
+    pool = TestProtos.pool('belongs_to_polymorphic_association')
     Class.new do
       include Protip::Resource
       resource actions: [], message: pool.lookup('ResourceMessage').msgclass

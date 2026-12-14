@@ -1,0 +1,33 @@
+syntax = "proto3";
+import "google/protobuf/wrappers.proto";
+import "protip/messages/wrappers.proto";
+
+enum number {
+  ZERO = 0;
+  ONE = 1;
+  TWO = 2;
+}
+
+message inner_message {
+  int64 value = 1;
+  string note = 2;
+}
+
+message message {
+  inner_message inner = 1;
+  string string = 2;
+  repeated inner_message inners = 3;
+  repeated string strings = 4;
+  inner_message inner_blank = 5;
+  number number = 6;
+  repeated number numbers = 7;
+  protip.messages.EnumValue number_message = 8;
+  bool boolean = 9;
+  repeated bool booleans = 10;
+  google.protobuf.BoolValue google_bool_value = 11;
+  repeated google.protobuf.BoolValue google_bool_values = 12;
+  oneof oneof_group {
+    string oneof_string1 = 13;
+    string oneof_string2 = 14;
+  }
+}

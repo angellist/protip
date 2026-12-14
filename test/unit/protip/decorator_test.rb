@@ -15,50 +15,7 @@ describe Protip::Decorator do
   end
 
   let(:pool) do
-    pool = Google::Protobuf::DescriptorPool.new
-    pool.build do
-      add_enum 'number' do
-        value :ZERO, 0
-        value :ONE, 1
-        value :TWO, 2
-      end
-      add_message 'inner_message' do
-        optional :value, :int64, 1
-        optional :note, :string, 2
-      end
-      add_message 'google.protobuf.BoolValue' do
-        optional :value, :bool, 1
-      end
-      add_message 'protip.messages.EnumValue' do
-        optional :value, :int32, 1
-      end
-
-      add_message 'message' do
-        optional :inner, :message, 1, 'inner_message'
-        optional :string, :string, 2
-
-        repeated :inners, :message, 3, 'inner_message'
-        repeated :strings, :string, 4
-
-        optional :inner_blank, :message, 5, 'inner_message'
-
-        optional :number, :enum, 6, 'number'
-        repeated :numbers, :enum, 7, 'number'
-        optional :number_message, :message, 8, 'protip.messages.EnumValue'
-
-        optional :boolean, :bool, 9
-        repeated :booleans, :bool, 10
-
-        optional :google_bool_value, :message, 11, 'google.protobuf.BoolValue'
-        repeated :google_bool_values, :message, 12, 'google.protobuf.BoolValue'
-
-        oneof :oneof_group do
-          optional :oneof_string1, :string, 13
-          optional :oneof_string2, :string, 14
-        end
-      end
-    end
-    pool
+    TestProtos.pool('decorator')
   end
 
   %w(inner_message message).each do |name|
@@ -462,6 +419,10 @@ describe Protip::Decorator do
         resource actions: [], message: message
         self.transformer = transformer
       end
+    end
+
+    it 'rejects nil for a scalar without presence' do
+      assert_raises(Google::Protobuf::TypeError) { decorator.string = nil }
     end
 
     it 'does not transform simple fields' do

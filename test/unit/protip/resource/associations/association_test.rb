@@ -5,12 +5,7 @@ require 'protip/resource/associations/association'
 
 describe Protip::Resource::Associations::Association do
   let :resource_class do
-    pool = Google::Protobuf::DescriptorPool.new
-    pool.build do
-      add_message 'ResourceMessage' do
-        optional :id, :string, 1
-      end
-    end
+    pool = TestProtos.pool('association')
     Class.new do
       include Protip::Resource
       resource actions: [], message: pool.lookup('ResourceMessage').msgclass

@@ -4,21 +4,7 @@ require 'protip/resource/associations/belongs_to_association'
 
 describe Protip::Resource::Associations::BelongsToAssociation do
   let :pool do
-    pool = Google::Protobuf::DescriptorPool.new
-    pool.build do
-      # Allow nil ID fields
-      add_message 'google.protobuf.StringValue' do
-        optional :value, :string, 1
-      end
-      add_message 'ResourceMessage' do
-        optional :id, :message, 1, 'google.protobuf.StringValue'
-        optional :referenced_resource_id, :message, 2, 'google.protobuf.StringValue'
-      end
-      add_message 'ReferencedResourceMessage' do
-        optional :id, :message, 1, 'google.protobuf.StringValue'
-      end
-    end
-    pool
+    TestProtos.pool('belongs_to_association')
   end
   let :resource_class do
     klass = Class.new do
