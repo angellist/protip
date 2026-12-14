@@ -20,7 +20,7 @@ describe Protip::Transformers::DelegatingTransformer do
 
     let(:"field_#{name}") do
       field = mock("field_#{name}").
-        responds_like_instance_of(::Google::Protobuf::FieldDescriptor)
+        responds_like(TestProtos.field_descriptor)
       field.stubs(:submsg_name).returns("message_#{name}")
       field
     end

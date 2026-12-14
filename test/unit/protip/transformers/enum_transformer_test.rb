@@ -12,7 +12,7 @@ describe Protip::Transformers::EnumTransformer do
   let(:enum) { pool.lookup 'number' }
   let(:message_class) { raise NotImplementedError } # sub-sections must define
   let(:field) do
-    field = mock.responds_like_instance_of ::Google::Protobuf::FieldDescriptor
+    field = mock.responds_like(TestProtos.field_descriptor)
     field.stubs(:submsg_name).returns(message_class.descriptor.name)
     field.stubs(:subtype).returns(message_class.descriptor)
     field

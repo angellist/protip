@@ -7,7 +7,7 @@ describe Protip::Transformers::BigDecimalTransformer do
   let(:transformer) { Protip::Transformers::BigDecimalTransformer.new }
   let(:message_class) { Protip::Messages::BigDecimalValue }
   let(:field) do
-    field = mock.responds_like_instance_of ::Google::Protobuf::FieldDescriptor
+    field = mock.responds_like(TestProtos.field_descriptor)
     field.stubs(:submsg_name).returns(message_class.descriptor.name)
     field.stubs(:subtype).returns(message_class.descriptor)
     field

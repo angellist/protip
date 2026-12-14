@@ -5,7 +5,7 @@ require 'google/protobuf/timestamp_pb'
 describe Protip::Transformers::TimestampTransformer do
   let(:transformer) { Protip::Transformers::TimestampTransformer.new }
   let(:field) do
-    field = mock.responds_like_instance_of Google::Protobuf::FieldDescriptor
+    field = mock.responds_like(TestProtos.field_descriptor)
     descriptor = Google::Protobuf::Timestamp.descriptor
     field.stubs(:submsg_name).returns(descriptor.name)
     field.stubs(:subtype).returns(descriptor)
